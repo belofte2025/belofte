@@ -238,7 +238,7 @@ export default function Sidebar({ open, setOpen, collapsed, setCollapsed }: Side
 
       {/* Sidebar panel */}
       <aside id="workspace-navigation" aria-label="Workspace sidebar" inert={!open && !isDesktop} className={clsx(
-        "fixed top-0 left-0 z-50 h-dvh flex flex-col bg-[#102f2f] text-white",
+        "fixed top-0 left-0 z-50 h-dvh flex flex-col bg-[var(--brand-deep)] text-white",
         collapsed ? "lg:w-20" : "lg:w-[248px]",
         "w-[min(288px,86vw)]",
         "transform transition-[transform,width] duration-300 ease-in-out lg:translate-x-0",
@@ -251,7 +251,7 @@ export default function Sidebar({ open, setOpen, collapsed, setCollapsed }: Side
           collapsedUi ? "justify-center px-2" : "justify-between px-4"
         )}>
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#c6f2e4] text-[#102f2f]"><Boxes className="size-5" aria-hidden="true" /></span>
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--brand-mint)] text-[var(--brand-deep)]"><Boxes className="size-5" aria-hidden="true" /></span>
             {!collapsedUi && <span className="text-lg font-bold text-white tracking-[-0.04em] truncate">PETROS</span>}
           </div>
           {!collapsedUi && (

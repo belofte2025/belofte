@@ -44,7 +44,7 @@ export default function LoginForm() {
         <section className={styles.card} aria-labelledby="login-title">
           <div className="mb-7">
             <PetrosBrand />
-            <h1 id="login-title" className="mt-6 text-4xl font-bold tracking-[-0.055em] text-[#102f2f]">Sign in</h1>
+            <h1 id="login-title" className="mt-6 text-4xl font-bold tracking-[-0.055em] text-[var(--brand-deep)]">Sign in</h1>
             <p className="mt-2 text-sm text-gray-600">Use your company account to access PETROS.</p>
           </div>
           <form className="space-y-4" onSubmit={handleLogin}>

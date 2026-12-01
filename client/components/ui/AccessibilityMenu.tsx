@@ -31,6 +31,11 @@ const BACKGROUNDS = [
   { key: "contrast", label: "Contrast",  swatch: "#000000" },
 ] as const;
 
+const ACCENTS = [
+  { key: "default", label: "PETROS", swatch: "#087467" },
+  { key: "eyo",     label: "EYO Blue", swatch: "#00aeef" },
+] as const;
+
 const BUTTON_STYLES = [
   { key: "default", label: "Default" },
   { key: "bold",    label: "Bold"    },
@@ -46,18 +51,21 @@ const SWITCHES = [
 
 type TextSize = (typeof TEXT_SIZES)[number]["key"];
 type Background = (typeof BACKGROUNDS)[number]["key"];
+type Accent = (typeof ACCENTS)[number]["key"];
 type ButtonStyle = (typeof BUTTON_STYLES)[number]["key"];
 type SwitchKey = (typeof SWITCHES)[number]["key"];
 
 export type A11ySettings = {
   text: TextSize;
   background: Background;
+  accent: Accent;
   buttons: ButtonStyle;
 } & Record<SwitchKey, boolean>;
 
 const DEFAULTS: A11ySettings = {
   text: "md",
   background: "default",
+  accent: "default",
   buttons: "default",
   links: false,
   motion: false,
@@ -73,6 +81,7 @@ const applySettings = (s: A11ySettings) => {
   root.style.fontSize =
     TEXT_SIZES.find((t) => t.key === s.text)?.scale ?? "100%";
   root.dataset.a11yBackground = s.background;
+  root.dataset.a11yAccent = s.accent;
   root.dataset.a11yButtons = s.buttons;
   for (const { key } of SWITCHES) {
     if (s[key]) root.dataset[`a11y${key[0].toUpperCase()}${key.slice(1)}`] = "on";
@@ -251,6 +260,34 @@ export default function AccessibilityMenu() {
 
           <fieldset className="mb-4">
             <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
+              Accent colour
+            </legend>
+            <div className="grid grid-cols-2 gap-1.5">
+              {ACCENTS.map((opt) => (
+                <button
+                  key={opt.key}
+                  type="button"
+                  aria-pressed={settings.accent === opt.key}
+                  onClick={() => update({ accent: opt.key })}
+                  className={`min-h-10 rounded-lg border px-2 text-xs font-semibold transition-colors flex items-center justify-center gap-2 ${
+                    settings.accent === opt.key
+                      ? "border-blue-600 bg-blue-50 text-blue-800"
+                      : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block w-4 h-4 rounded-full border border-black/10"
+                    style={{ background: opt.swatch }}
+                  />
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="mb-4">
+            <legend className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">
               Buttons
             </legend>
             <div className="grid grid-cols-3 gap-1.5">
@@ -338,6 +375,7 @@ export const A11Y_BOOT_SCRIPT = `
   var sizes = {sm:"93.75%",md:"100%",lg:"112.5%",xl:"125%"};
   if(s.text && sizes[s.text]) r.style.fontSize = sizes[s.text];
   if(s.background) r.dataset.a11yBackground = s.background;
+  if(s.accent) r.dataset.a11yAccent = s.accent;
   if(s.buttons) r.dataset.a11yButtons = s.buttons;
   ["links","motion","targets","focus"].forEach(function(k){
     if(s[k]) r.dataset["a11y"+k.charAt(0).toUpperCase()+k.slice(1)] = "on";

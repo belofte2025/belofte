@@ -369,7 +369,7 @@ export default function OnboardPage() {
       </div>
 
       {/* Right Side - Features */}
-      <div className="hidden lg:flex lg:w-1/2 m-4 rounded-3xl bg-[#102f2f] p-12 items-center justify-center relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 m-4 rounded-3xl bg-[var(--brand-deep)] p-12 items-center justify-center relative overflow-hidden">
         {/* Decorative circles */}
         <div className="absolute top-20 right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 left-20 w-96 h-96 bg-white/10 rounded-full blur-3xl"></div>

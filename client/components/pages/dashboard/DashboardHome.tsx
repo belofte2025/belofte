@@ -124,7 +124,7 @@ export default function DashboardHome() {
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           {/* Scrolls rather than overflowing the viewport on a narrow screen. */}
-          <div aria-label="Dashboard period" role="group" className="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-xl border border-[#dce7e3] bg-white p-1">
+          <div aria-label="Dashboard period" role="group" className="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-xl border border-[var(--brand-hairline)] bg-white p-1">
             {PERIOD_OPTIONS.map((opt) => (
               <button
                 key={opt.key}
@@ -174,7 +174,7 @@ export default function DashboardHome() {
           </div>
           <div className="min-w-0">
             <p className="stat-label">Total Sales</p>
-            <p className="stat-value text-[#102f2f]">{fmt(stats?.period.salesTotal ?? 0)}</p>
+            <p className="stat-value text-[var(--brand-deep)]">{fmt(stats?.period.salesTotal ?? 0)}</p>
             {summaryReady && (
               <p className="text-xs text-gray-400 mt-0.5">{stats.period.salesCount} transaction{stats.period.salesCount !== 1 ? "s" : ""}</p>
             )}
@@ -187,7 +187,7 @@ export default function DashboardHome() {
           </div>
           <div className="min-w-0">
             <p className="stat-label">Paid At Sale</p>
-            <p className="stat-value text-[#102f2f]">{fmt(stats?.period.paidTotal ?? 0)}</p>
+            <p className="stat-value text-[var(--brand-deep)]">{fmt(stats?.period.paidTotal ?? 0)}</p>
             {summaryReady && (
               <p className="text-xs text-gray-400 mt-0.5">
                 taken at the till · {formatCurrency(stats.period.creditTotal)} given on credit
@@ -202,7 +202,7 @@ export default function DashboardHome() {
           </div>
           <div className="min-w-0">
             <p className="stat-label">Total Customers</p>
-            <p className="stat-value text-[#102f2f]">
+            <p className="stat-value text-[var(--brand-deep)]">
               {loading || loadError ? "—" : (stats?.customers.total ?? 0).toLocaleString()}
             </p>
           </div>
@@ -214,7 +214,7 @@ export default function DashboardHome() {
           </div>
           <div className="min-w-0">
             <p className="stat-label">Outstanding Credit</p>
-            <p className="stat-value text-[#102f2f]">{fmt(stats?.customers.outstandingCredit ?? 0)}</p>
+            <p className="stat-value text-[var(--brand-deep)]">{fmt(stats?.customers.outstandingCredit ?? 0)}</p>
             {summaryReady && stats.customers.withCredit > 0 && (
               <p className="text-xs text-gray-400 mt-0.5">{stats.customers.withCredit} customer{stats.customers.withCredit !== 1 ? "s" : ""}</p>
             )}
@@ -231,7 +231,7 @@ export default function DashboardHome() {
                 {fmt(stats?.period.salesTotal ?? 0)}
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[#d6ebe5]">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[var(--brand-on-deep)]">
               <CalendarDays className="size-4" /> {summaryReady ? summaryReady.period.label : activePeriod}
             </span>
           </div>

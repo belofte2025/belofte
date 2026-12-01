@@ -28,6 +28,44 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --bottom-nav-h: 64px;
+
+  /* Brand colours that sit outside the numbered scale: the deep field the
+     sidebar and the sign-in page are painted with, the mint the logo mark
+     sits on, and the two glows in the sign-in gradient. They are variables
+     rather than literals so the accent switch in the display settings can
+     repaint them along with everything else. */
+  --brand-deep:     #102f2f;
+  --brand-mint:     #c6f2e4;
+  --brand-glow-1:   #285e56;
+  --brand-glow-2:   #174842;
+  --brand-card-top: #f0faf6;
+  --brand-card-edge:#e2ece8;
+  --brand-on-deep:  #d6ebe5;
+  --brand-hairline: #dce7e3;
+}
+
+/* The brand scale. Declared with a plain @theme, not @theme inline: inline
+   bakes the hex straight into every utility, so bg-blue-600 became a literal
+   #087467 and there was no variable left for the accent switch in the display
+   settings to change. Written this way, bg-blue-600 compiles to
+   var(--color-blue-600) and redefining these eleven values repaints the whole
+   app — opacity modifiers like bg-blue-50/40 included, since those resolve
+   through color-mix on the same variable.
+
+   The palette is still called "blue" throughout the markup for historical
+   reasons; by default it is the PETROS green. */
+@theme {
+  --color-blue-50: #eef9f5;
+  --color-blue-100: #dff4ee;
+  --color-blue-200: #b9e7db;
+  --color-blue-300: #88d6c4;
+  --color-blue-400: #51bca7;
+  --color-blue-500: #128d7c;
+  --color-blue-600: #087467;
+  --color-blue-700: #065f55;
+  --color-blue-800: #104d47;
+  --color-blue-900: #123e3b;
+  --color-blue-950: #102f2f;
 }
 
 @theme inline {
@@ -40,17 +78,6 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.625rem;
-  --color-blue-50: #eef9f5;
-  --color-blue-100: #dff4ee;
-  --color-blue-200: #b9e7db;
-  --color-blue-300: #88d6c4;
-  --color-blue-400: #51bca7;
-  --color-blue-500: #128d7c;
-  --color-blue-600: #087467;
-  --color-blue-700: #065f55;
-  --color-blue-800: #104d47;
-  --color-blue-900: #123e3b;
-  --color-blue-950: #102f2f;
   /* Corner radius. The markup already uses rounded-lg / rounded-xl widely, so
      this scale is what actually softens the whole app. */
   --radius-sm:  0.375rem;
@@ -635,6 +662,43 @@ html[data-a11y-background="contrast"] .bg-gray-100 {
   background-color: #f1f3f5 !important;
 }
 
+/* ── Accent colour ──
+   The EYO Solutions blue. #00AEEF is the logo's own colour, sampled from
+   public/icon/eyo.png, and it sits at the 400 step — the same decorative role
+   #51bca7 plays in the green scale, and for the same reason: white text on it
+   reads at 2.5:1, which is fine behind a ring or a gradient and unreadable on
+   a button. The darker steps are matched to the green's contrast rung for
+   rung (5.7:1 at 600, 7.6:1 at 700), so nothing that was legible in green
+   becomes illegible in blue. */
+html[data-a11y-accent="eyo"] {
+  --color-blue-50:  #eff9fe;
+  --color-blue-100: #d5effc;
+  --color-blue-200: #a9e2fb;
+  --color-blue-300: #5fcff8;
+  --color-blue-400: #00aeef;
+  --color-blue-500: #0082ba;
+  --color-blue-600: #006d9c;
+  --color-blue-700: #015a80;
+  --color-blue-800: #0a4a67;
+  --color-blue-900: #0d3c54;
+  --color-blue-950: #0b2e40;
+
+  /* The hand-written variables the utilities do not cover: the floating
+     button, the login gradient and anything else reading --primary. */
+  --primary: #006d9c;
+  --primary-dark: #015a80;
+  --primary-light: #d5effc;
+
+  --brand-deep:     #0b2e40;
+  --brand-mint:     #c3e9f8;
+  --brand-glow-1:   #1b5f7d;
+  --brand-glow-2:   #124a63;
+  --brand-card-top: #eff8fd;
+  --brand-card-edge:#dbeaf3;
+  --brand-on-deep:  #cfe9f5;
+  --brand-hairline: #d6e6ef;
+}
+
 /* ── Buttons ── */
 html[data-a11y-buttons="bold"] .btn-primary,
 html[data-a11y-buttons="bold"] .btn-success,
@@ -642,7 +706,8 @@ html[data-a11y-buttons="bold"] .btn-danger {
   border: 2px solid #000 !important;
   font-weight: 700 !important;
 }
-html[data-a11y-buttons="bold"] .btn-primary { background-color: #04433c !important; color: #fff !important; }
+/* Through the variable, so a bold button follows the chosen accent. */
+html[data-a11y-buttons="bold"] .btn-primary { background-color: var(--color-blue-900) !important; color: #fff !important; }
 html[data-a11y-buttons="bold"] .btn-success { background-color: #05603a !important; color: #fff !important; }
 html[data-a11y-buttons="bold"] .btn-danger  { background-color: #8c1d18 !important; color: #fff !important; }
 html[data-a11y-buttons="bold"] .btn-secondary,
@@ -661,7 +726,7 @@ html[data-a11y-buttons="outline"] .btn-secondary {
   font-weight: 700 !important;
   box-shadow: none !important;
 }
-html[data-a11y-buttons="outline"] .btn-primary { color: #04433c !important; }
+html[data-a11y-buttons="outline"] .btn-primary { color: var(--color-blue-800) !important; }
 html[data-a11y-buttons="outline"] .btn-success { color: #05603a !important; }
 html[data-a11y-buttons="outline"] .btn-danger  { color: #8c1d18 !important; }
 html[data-a11y-buttons="outline"] .btn-secondary { color: #1f2937 !important; }

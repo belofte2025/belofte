@@ -81,12 +81,12 @@ export default function SuperAdminDashboard() {
       {/* Topbar */}
       <header
         className="h-14 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-30 shadow-sm"
-        style={{ background: "#102f2f" }}
+        style={{ background: "var(--brand-deep)" }}
       >
         <div className="flex items-center gap-3">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ background: "#087467" }}
+            style={{ background: "var(--color-blue-600)" }}
           >
             <ShieldCheck className="w-4 h-4 text-white" />
           </div>
