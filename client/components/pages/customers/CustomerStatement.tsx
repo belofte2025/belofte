@@ -541,6 +541,7 @@ export default function CustomerStatement({ customerId }: Props) {
                   <div>
                     <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Items</p>
                     <div className="border border-gray-200 rounded-xl overflow-hidden">
+                      <div className="overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead className="bg-gray-50">
                           <tr>
@@ -563,6 +564,7 @@ export default function CustomerStatement({ customerId }: Props) {
                           ))}
                         </tbody>
                       </table>
+                      </div>
                     </div>
                   </div>
                 )}

@@ -6,6 +6,7 @@ import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "@/components/ui/toaster";
 import { OffloadProvider } from "@/context/offloadContext";
 import PwaRegister from "@/components/PwaRegister";
+import AccessibilityMenu, { A11Y_BOOT_SCRIPT } from "@/components/ui/AccessibilityMenu";
 
 export const metadata: Metadata = {
   title: "PETROS Admin",
@@ -39,12 +40,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Next's appleWebApp.capable metadata field doesn't emit this tag in this Next version —
             without it iOS Safari opens the installed app inside browser chrome instead of standalone. */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        {/* Applies the viewer's saved display settings before the first paint,
+            so a reload does not flash the default text size and colours. */}
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
       </head>
       <body>
         <AuthProvider>
           <OffloadProvider>{children}</OffloadProvider>
         </AuthProvider>
         <Toaster />
+        <AccessibilityMenu />
         <PwaRegister />
       </body>
     </html>

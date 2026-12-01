@@ -28,6 +28,7 @@ type ContainerData = {
   id: string;
   number: string;
   company: string;
+  supplierCountry?: string;
   deliveryDate: string;
   status: ContainerStatus;
 };
@@ -149,8 +150,20 @@ export default function ContainerListPage() {
       key: "company",
       label: "Company",
       sortable: true,
+      // The company a container belongs to is the supplier it was bought
+      // from — every row shares the tenant's own company, so naming that
+      // would tell nobody anything. The country sits underneath because two
+      // suppliers can trade under near enough the same name.
       render: (item) => (
-        <span className="flex items-center gap-1.5 text-gray-600"><Building className="w-3.5 h-3.5 text-gray-400" />{item.company}</span>
+        <div className="flex items-start gap-1.5 text-gray-600">
+          <Building className="w-3.5 h-3.5 text-gray-400 mt-0.5 flex-shrink-0" />
+          <div className="min-w-0">
+            <span className="block font-medium text-gray-900 truncate">{item.company}</span>
+            {item.supplierCountry && (
+              <span className="block text-xs text-gray-500 truncate">{item.supplierCountry}</span>
+            )}
+          </div>
+        </div>
       ),
     },
     {

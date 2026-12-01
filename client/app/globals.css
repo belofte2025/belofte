@@ -529,3 +529,169 @@ table.data-table tbody tr:hover td {
   .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-kpi { padding: 0.85rem; }
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Display and accessibility preferences
+   ──────────────────────────────────────────────────────────────────────────
+   Driven by the floating button in components/ui/AccessibilityMenu.tsx, which
+   writes data-a11y-* onto <html>. Nothing below applies unless the person has
+   asked for it, so the default experience is untouched.
+
+   The overrides use !important and reach for utility classes on purpose: the
+   theme's blue scale is declared with @theme inline, so Tailwind compiles
+   bg-blue-600 to a literal #087467 rather than a variable. There is no custom
+   property left to change, and an overlay that cannot reach the buttons is not
+   worth having. Every rule is scoped behind an attribute selector, so it can
+   only ever fire for someone who switched it on.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* ── The button itself ── */
+.a11y-fab {
+  position: fixed;
+  right: 1rem;
+  /* Clears the mobile bottom bar and the iOS home indicator. */
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  transition: background-color .2s, transform .2s;
+}
+.a11y-fab:hover  { background: var(--primary-dark); transform: translateY(-1px); }
+.a11y-fab:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+
+@media (min-width: 1024px) {
+  .a11y-fab { bottom: 1.5rem; right: 1.5rem; }
+}
+
+.a11y-fab-dot {
+  position: absolute;
+  top: .25rem;
+  right: .25rem;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 9999px;
+  background: var(--warning);
+  border: 2px solid #fff;
+}
+
+.a11y-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 4.5rem);
+  z-index: 60;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: min(32rem, calc(100vh - 8rem));
+  overflow-y: auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--gray-200);
+  background: #fff;
+  box-shadow: var(--shadow-xl);
+}
+
+@media (min-width: 1024px) {
+  .a11y-panel { bottom: 5.5rem; right: 1.5rem; }
+}
+
+/* ── Background ── */
+html[data-a11y-background="cream"]  body { background: #f7f3e8; }
+html[data-a11y-background="white"]  body { background: #ffffff; }
+
+html[data-a11y-background="contrast"] body {
+  background: #ffffff;
+  color: #000000;
+}
+/* Greys that pass as "subtle" on a normal screen are the first thing to go in
+   bright sun or with failing sight, so they are pulled toward black and the
+   hairline borders are darkened enough to actually separate the cards. */
+html[data-a11y-background="contrast"] {
+  --gray-400: #4b5563;
+  --gray-500: #374151;
+  --gray-600: #1f2937;
+  --color-gray-400: #4b5563;
+  --color-gray-500: #374151;
+  --color-gray-600: #1f2937;
+  --color-gray-700: #111827;
+}
+html[data-a11y-background="contrast"] .border-gray-100,
+html[data-a11y-background="contrast"] .border-gray-200,
+html[data-a11y-background="contrast"] .border-gray-300 {
+  border-color: #4b5563 !important;
+}
+html[data-a11y-background="contrast"] .shadow-sm,
+html[data-a11y-background="contrast"] .shadow-md,
+html[data-a11y-background="contrast"] .shadow-lg {
+  box-shadow: none !important;
+}
+html[data-a11y-background="contrast"] .bg-gray-50,
+html[data-a11y-background="contrast"] .bg-gray-100 {
+  background-color: #f1f3f5 !important;
+}
+
+/* ── Buttons ── */
+html[data-a11y-buttons="bold"] .btn-primary,
+html[data-a11y-buttons="bold"] .btn-success,
+html[data-a11y-buttons="bold"] .btn-danger {
+  border: 2px solid #000 !important;
+  font-weight: 700 !important;
+}
+html[data-a11y-buttons="bold"] .btn-primary { background-color: #04433c !important; color: #fff !important; }
+html[data-a11y-buttons="bold"] .btn-success { background-color: #05603a !important; color: #fff !important; }
+html[data-a11y-buttons="bold"] .btn-danger  { background-color: #8c1d18 !important; color: #fff !important; }
+html[data-a11y-buttons="bold"] .btn-secondary,
+html[data-a11y-buttons="bold"] .btn-ghost {
+  border: 2px solid #1f2937 !important;
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+html[data-a11y-buttons="outline"] .btn-primary,
+html[data-a11y-buttons="outline"] .btn-success,
+html[data-a11y-buttons="outline"] .btn-danger,
+html[data-a11y-buttons="outline"] .btn-secondary {
+  background-color: #fff !important;
+  border: 2px solid currentColor !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html[data-a11y-buttons="outline"] .btn-primary { color: #04433c !important; }
+html[data-a11y-buttons="outline"] .btn-success { color: #05603a !important; }
+html[data-a11y-buttons="outline"] .btn-danger  { color: #8c1d18 !important; }
+html[data-a11y-buttons="outline"] .btn-secondary { color: #1f2937 !important; }
+
+/* ── Also ── */
+html[data-a11y-links="on"] a:not(.btn):not([class*="btn-"]) {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+html[data-a11y-motion="on"] *,
+html[data-a11y-motion="on"] *::before,
+html[data-a11y-motion="on"] *::after {
+  animation-duration: .001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important;
+  scroll-behavior: auto !important;
+}
+/* Hover growth and the press-in on buttons are motion too. */
+html[data-a11y-motion="on"] .btn:active { transform: none !important; }
+
+html[data-a11y-targets="on"] .btn { min-height: 52px !important; padding-inline: 1.25rem !important; }
+html[data-a11y-targets="on"] .icon-btn,
+html[data-a11y-targets="on"] button:not(.btn):not(.a11y-fab) { min-height: 44px; }
+html[data-a11y-targets="on"] input,
+html[data-a11y-targets="on"] select,
+html[data-a11y-targets="on"] textarea { min-height: 48px; }
+
+html[data-a11y-focus="on"] :focus-visible {
+  outline: 3px solid #0b57d0 !important;
+  outline-offset: 2px !important;
+  border-radius: 4px;
+}

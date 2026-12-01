@@ -341,7 +341,7 @@ export default function SupplierItemsPage({ supplierId }: SupplierItemsPageProps
               <p className="mt-2 text-gray-500">Try adjusting your search query</p>
             </div>
           ) : (
-            <div className="overflow-hidden">
+            <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>

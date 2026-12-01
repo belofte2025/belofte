@@ -187,6 +187,11 @@ export default function UsersPage() {
               </div>
             ) : (
               <div className="bg-white shadow-sm border border-gray-200 overflow-hidden">
+                {/* The card clips its corners; this wrapper is what scrolls.
+                    Without it a seven column table was simply cut off at the
+                    edge of a phone screen, with no way to reach Role, Status
+                    or the action buttons. */}
+                <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
@@ -258,6 +263,7 @@ export default function UsersPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
 
                 {users.length === 0 && (
                   <div className="text-center py-12">

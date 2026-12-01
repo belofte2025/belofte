@@ -1,11 +1,21 @@
 import api from "@/lib/api";
 
+/**
+ * Prisma names the relation "Supplier" and the API hands the row back
+ * untouched, so every read of `supplier` here came back undefined: the
+ * Company column on the container list was blank and the offload screens
+ * all said "Unknown Supplier". Both spellings are accepted so this keeps
+ * working whichever shape the endpoint settles on.
+ */
+const supplierOf = (c: any) => c?.Supplier ?? c?.supplier ?? null;
+
 export const getContainers = async () => {
   const res = await api.get("/containers");
   return res.data.map((c: any) => ({
     id: c.id,
     number: c.containerNo,
-    company: c.supplier?.suppliername,
+    company: supplierOf(c)?.suppliername ?? "Unknown Supplier",
+    supplierCountry: supplierOf(c)?.country ?? "",
     deliveryDate: c.arrivalDate?.slice(0, 10),
     status: c.status,
   }));
@@ -20,7 +30,7 @@ export const getAllContainers = async () => {
     year: c.year,
     status: c.status,
     supplier: {
-      suppliername: c.supplier?.suppliername || 'Unknown Supplier'
+      suppliername: supplierOf(c)?.suppliername || 'Unknown Supplier'
     },
     items: c.items || [],
   }));
@@ -63,7 +73,8 @@ export const markAsDone = async (id: string) => {
 
 export const getContainerById = async (id: string) => {
   const res = await api.get(`/containers/${id}`);
-  return res.data;
+  // Callers read container.supplier; the API sends Supplier.
+  return { ...res.data, supplier: supplierOf(res.data) };
 };
 export const deleteContainer = async (id: string) => {
   const res = await api.delete(`/containers/${id}`);
